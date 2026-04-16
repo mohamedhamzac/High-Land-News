@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>High Land News</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2311151d'/%3E%3Cstop offset='100%25' stop-color='%2306070b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='24' fill='url(%23g)'/%3E%3Crect x='12' y='12' width='104' height='104' rx='18' fill='none' stroke='%23c9a84c' stroke-width='4'/%3E%3Cpath d='M34 89V39h14v19h32V39h14v50H80V70H48v19H34z' fill='%23f2eee3'/%3E%3Cpath d='M34 89V39h14v19h32V39h14v50H80V70H48v19H34z' fill='none' stroke='%23c9a84c' stroke-width='2.5'/%3E%3C/svg%3E"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div id="entry-overlay" class="entry-overlay">
+    <div class="entry-dialog">
+      <div class="entry-dialog-label">Accès au site</div>
+      <div class="entry-dialog-logo">
+        <span class="logo-high">High</span><span class="logo-land">Land</span>
+      </div>
+      <div class="entry-dialog-message">Merci de bien vouloir cliquer sur le bouton ci-dessous pour accéder au site et avoir accès à ses sons.</div>
+      <button id="entry-button" class="entry-dialog-btn" onclick="enterSiteWithSound()">Accéder au site</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 1 — INTRO ══ -->
+  <div id="screen-intro" class="screen active">
+    <div class="intro-bg">
+      <div class="intro-scanlines"></div>
+      <div class="intro-content">
+        <div class="tf1-bar top"></div>
+        <div class="intro-logo">
+          <span class="logo-high">High</span><span class="logo-land">Land</span>
+        </div>
+        <div class="intro-time" id="intro-clock"></div>
+        <div class="intro-blink">— Le journal télévisé de High Land —</div>
+        <div class="tf1-bar bottom"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 2 — MESSAGES ══ -->
+  <div id="screen-messages" class="screen">
+    <div id="site-notification" class="site-notification hidden">
+      <div class="site-notification-viewport">
+        <div id="site-notification-static" class="site-notification-static"></div>
+        <div id="site-notification-marquee" class="site-notification-marquee hidden">
+          <span id="site-notification-marquee-text" class="site-notification-marquee-text"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="moderation-alert" class="moderation-alert hidden">
+      <div class="moderation-alert-label">Statut de modération</div>
+      <div id="moderation-alert-text" class="moderation-alert-text"></div>
+    </div>
+
+    <header>
+      <div class="header-logo">
+        <span class="logo-high">High</span><span class="logo-land">Land</span>
+      </div>
+      <div class="header-sub">Le journal télévisé de High Land</div>
+    </header>
+
+    <div id="form-section">
+      <h2>Votre annonce</h2>
+      <input type="text" id="pseudo" placeholder="Votre prénom ou pseudo" maxlength="60"/>
+      <textarea id="msg" placeholder="Écrivez une annonce ici..."></textarea>
+      <button id="send-btn" onclick="sendMessage()">Postez une annonce</button>
+    </div>
+
+    <div id="message-display">
+      <div class="meta">En attente d'un message…</div>
+      <div id="message-text"></div>
+    </div>
+    <div id="voice-indicator"></div>
+  </div>
+
+  <!-- ══ SCREEN 3 — TÉLÉVISION ══ -->
+  <div id="screen-tv" class="screen">
+    <div class="tv-outer">
+      <div class="tv-body">
+        <div class="tv-screen">
+          <div class="tv-scanlines"></div>
+          <div class="tv-static" id="tv-static"></div>
+
+          <div class="tv-content" id="tv-content">
+            <div class="tv-header">
+              <div class="tv-logo-small">
+                <span class="logo-high">High</span><span class="logo-land">Land</span>
+              </div>
+              <div class="tv-live">
+                <span class="live-dot"></span> EN DIRECT
+              </div>
+            </div>
+
+            <div class="tv-anchor">
+              <div class="anchor-avatar" id="anchor-avatar">
+                <div class="anchor-head">
+                  <div class="anchor-face">
+                    <div class="anchor-eyes">
+                      <div class="eye left"></div>
+                      <div class="eye right"></div>
+                    </div>
+                    <div class="anchor-mouth" id="anchor-mouth"></div>
+                  </div>
+                </div>
+                <div class="anchor-body"></div>
+                <div class="anchor-suit-lapel left"></div>
+                <div class="anchor-suit-lapel right"></div>
+                <div class="anchor-tie"></div>
+              </div>
+              <div class="anchor-desk"></div>
+            </div>
+
+            <div class="tv-ticker">
+              <div class="ticker-label">HIGH LAND</div>
+              <div class="ticker-text" id="ticker-text">Bienvenue sur High Land — Le journal télévisé de High Land</div>
+            </div>
+
+            <div class="tv-message-box" id="tv-message-box">
+              <div class="tv-author" id="tv-author"></div>
+              <div class="tv-msg-text" id="tv-msg-text"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tv-bezel-bottom">
+          <div class="tv-brand">HIGH LAND</div>
+          <div class="tv-controls">
+            <div class="tv-knob"></div>
+            <div class="tv-knob"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ POPUP MOT DE PASSE ADMIN ══ -->
+  <div id="admin-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:9999; align-items:center; justify-content:center;">
+    <div class="admin-popup">
+      <div class="admin-popup-label">Accès Administrateur</div>
+      <div class="admin-popup-logo">
+        <span class="logo-high">High</span><span class="logo-land">Land</span>
+      </div>
+      <input type="text" id="admin-identifier-input" placeholder="Identifiant…"
+        class="admin-password-input"
+        autocomplete="username"
+        onkeydown="if(event.key==='Enter') checkAdminPassword()"/>
+      <input type="password" id="admin-password-input" placeholder="Mot de passe…"
+        class="admin-password-input"
+        autocomplete="current-password"
+        onkeydown="if(event.key==='Enter') checkAdminPassword()"/>
+      <button class="admin-popup-btn" onclick="checkAdminPassword()">Entrer</button>
+      <div id="admin-password-error" class="admin-password-error"></div>
+      <button class="admin-popup-cancel" onclick="closeAdminOverlay()">Annuler</button>
+    </div>
+  </div>
+
+  <!-- ══ PANNEAU HISTORIQUE ══ -->
+  <div id="history-panel" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:9998; flex-direction:column; overflow-y:auto; overflow-x:hidden;">
+    <div class="history-header">
+      <div class="history-header-left">
+        <span class="logo-high">High</span><span class="logo-land">Land</span>
+        <span id="history-title" class="history-title-label">— Historique</span>
+      </div>
+      <div class="history-header-right">
+        <span id="admin-badge" style="display:none;" class="admin-badge">Accès Administrateur</span>
+        <button class="history-close-btn" onclick="closeHistory()">Fermer</button>
+      </div>
+    </div>
+    <div id="admin-controls" class="admin-controls" style="display:none;">
+      <div class="admin-control-block">
+        <div class="admin-control-title">Nouvelles annonces</div>
+        <button id="toggle-block-btn" class="admin-action-btn" onclick="toggleMessageBlock()">Bloquer les nouvelles annonces</button>
+      </div>
+      <div class="admin-control-block">
+        <div class="admin-control-title">Notification persistante</div>
+        <input type="text" id="notification-input" placeholder="Texte de la notification" maxlength="180"/>
+        <div class="admin-control-actions">
+          <button class="admin-action-btn gold" onclick="activatePersistentNotification()">Activer</button>
+          <button class="admin-action-btn deactivate-btn" onclick="deactivatePersistentNotification()">Désactiver</button>
+        </div>
+      </div>
+      <div class="admin-control-block">
+        <div class="admin-control-title">Nettoyage</div>
+        <div class="admin-control-actions">
+          <button class="history-delete-btn admin-delete-all-btn" onclick="deleteAllMessages()">Supprimer toutes les annonces</button>
+        </div>
+      </div>
+      <div class="admin-control-block admin-session-block">
+        <div class="admin-control-title">Gestion de session</div>
+        <div class="admin-control-actions">
+          <button class="admin-action-btn session-access-btn" onclick="openSessionManagement()">Accéder à la gestion de session</button>
+        </div>
+      </div>
+      <div class="admin-control-block">
+        <div class="admin-control-title">Compte connecté</div>
+        <div class="admin-control-actions">
+          <button class="admin-action-btn admin-logout-btn" onclick="logoutAdminAccount()">Se déconnecter</button>
+        </div>
+      </div>
+      <div id="admin-refresh-block" class="admin-control-block" style="display:none;">
+        <div class="admin-control-title">Rafraîchissement global</div>
+        <div class="admin-control-actions">
+          <button class="history-delete-btn admin-delete-all-btn" onclick="refreshSiteForEveryone()">Actualiser le site pour tout le monde</button>
+        </div>
+      </div>
+      <div id="admin-account-block" class="admin-control-block" style="display:none;">
+        <div class="admin-control-title">Comptes modérateurs</div>
+        <div class="admin-control-actions">
+          <button class="admin-action-btn session-access-btn" onclick="openAdminAccountOverlay()">Accéder aux comptes modérateurs</button>
+        </div>
+      </div>
+    </div>
+    <div id="history-list" class="history-list"></div>
+  </div>
+
+  <div id="confirm-overlay" class="confirm-overlay" style="display:none;">
+    <div class="confirm-dialog">
+      <div class="confirm-dialog-label">Confirmation</div>
+      <div id="confirm-message" class="confirm-dialog-message"></div>
+      <div class="confirm-dialog-actions">
+        <button class="admin-action-btn gold" onclick="resolveSiteConfirm(true)">Oui</button>
+        <button class="admin-action-btn" onclick="resolveSiteConfirm(false)">Non</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notice-overlay" class="confirm-overlay" style="display:none;">
+    <div class="confirm-dialog">
+      <div class="confirm-dialog-label">Sécurité</div>
+      <div id="notice-message" class="confirm-dialog-message"></div>
+      <div class="confirm-dialog-actions">
+        <button class="admin-action-btn gold" onclick="closeNoticeOverlay()">Bonne réception</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="moderation-overlay" class="confirm-overlay" style="display:none;">
+    <div class="moderation-dialog">
+      <div class="confirm-dialog-label">Action de modération</div>
+      <div id="moderation-target" class="moderation-target"></div>
+
+      <div class="moderation-form-grid">
+        <div>
+          <label class="moderation-label" for="moderation-action">Action</label>
+          <select id="moderation-action" class="moderation-select" onchange="syncModerationDurationState()">
+            <option value="mute">Mute</option>
+            <option value="kick">Kick</option>
+            <option value="ban">Ban</option>
+          </select>
+        </div>
+        <div>
+          <label class="moderation-label" for="moderation-duration">Durée</label>
+          <select id="moderation-duration" class="moderation-select">
+            <option value="5m">5 minutes</option>
+            <option value="15m">15 minutes</option>
+            <option value="30m">30 minutes</option>
+            <option value="1h">1 heure</option>
+            <option value="6h">6 heures</option>
+            <option value="24h">24 heures</option>
+            <option value="7d">7 jours</option>
+            <option value="permanent">Permanent</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="moderation-label" for="moderation-reason">Raison (optionnelle)</label>
+      <textarea id="moderation-reason" class="moderation-reason-input" placeholder="Exemple: spam, insultes, flood..."></textarea>
+
+      <div id="moderation-preview" class="moderation-preview"></div>
+      <div class="confirm-dialog-actions">
+        <button class="admin-action-btn gold" onclick="submitModerationAction()">Confirmer</button>
+        <button class="admin-action-btn" onclick="closeModerationOverlay()">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="session-management-overlay" class="confirm-overlay" style="display:none;">
+    <div class="session-management-dialog">
+      <div class="session-management-header">
+        <div>
+          <div class="confirm-dialog-label">Gestion de session</div>
+          <div class="session-management-subtitle">Personnes actuellement présentes sur le site</div>
+        </div>
+        <button class="history-close-btn" onclick="closeSessionManagement()">Fermer</button>
+      </div>
+      <div id="online-users-list" class="online-users-list"></div>
+    </div>
+  </div>
+
+  <div id="admin-account-overlay" class="confirm-overlay" style="display:none;">
+    <div class="moderation-dialog admin-account-dialog">
+      <div class="confirm-dialog-label">Comptes modérateurs</div>
+
+      <div class="moderation-form-grid">
+        <div>
+          <label class="moderation-label" for="new-admin-identifier">Identifiant</label>
+          <input type="text" id="new-admin-identifier" class="moderation-select" placeholder="Identifiant du modérateur" maxlength="40"/>
+        </div>
+        <div>
+          <label class="moderation-label" for="new-admin-password">Mot de passe</label>
+          <input type="password" id="new-admin-password" class="moderation-select" placeholder="Mot de passe du modérateur" maxlength="120"/>
+        </div>
+      </div>
+
+      <div class="confirm-dialog-actions">
+        <button class="admin-action-btn gold" onclick="createModeratorAccount()">Ajouter le modérateur</button>
+      </div>
+      <div id="admin-account-feedback" class="admin-account-feedback"></div>
+      <div id="admin-account-list" class="admin-account-list"></div>
+      <div class="confirm-dialog-actions">
+        <button class="history-close-btn" onclick="closeAdminAccountOverlay()">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
